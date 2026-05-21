@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Club & Activity Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="loader.css">
+</head>
+
+<body>
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-card">
+            <!-- Outer rotating ring -->
+            <div class="loader-ring"></div>
+            
+            <!-- Logo in the center -->
+            <div class="loader-logo-wrapper">
+                <div class="loader-logo">🎓</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 3D Interactive Background -->
+    <div class="bg-3d-container">
+        <div class="bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+        <div class="floating-elements">
+            <div class="float-element float-1">🎓</div>
+            <div class="float-element float-2">📚</div>
+            <div class="float-element float-3">🎭</div>
+            <div class="float-element float-4">🎵</div>
+            <div class="float-element float-5">⚡</div>
+            <div class="float-element float-6">🏆</div>
+            <div class="float-element float-7">🎨</div>
+            <div class="float-element float-8">🤖</div>
+            <div class="float-element float-9">⚽</div>
+            <div class="float-element float-10">💡</div>
+            <div class="float-element float-11">🌟</div>
+            <div class="float-element float-12">🎪</div>
+            <div class="float-element float-13">🎮</div>
+            <div class="float-element float-14">🧠</div>
+            <div class="float-element float-15">🧩</div>
+            <div class="float-element float-16">🚀</div>
+            <div class="float-element float-17">💻</div>
+            <div class="float-element float-18">🧬</div>
+            <div class="float-element float-19">🎯</div>
+            <div class="float-element float-20">🎬</div>
+            <div class="float-element float-21">📷</div>
+            <div class="float-element float-22">🎹</div>
+            <div class="float-element float-23">🪩</div>
+            <div class="float-element float-24">🎢</div>
+            <div class="float-element float-25">🔬</div>
+            <div class="float-element float-26">🎤</div>
+            <div class="float-element float-27">🚴</div>
+            <div class="float-element float-28">🌊</div>
+            <div class="float-element float-29">🔥</div>
+            <div class="float-element float-30">🌈</div>
+            <div class="float-element float-31">🍕</div>
+            <div class="float-element float-32">🌍</div>
+            <div class="float-element float-33">📱</div>
+            <div class="float-element float-34">📊</div>
+            <div class="float-element float-35">🧪</div>
+            <div class="float-element float-36">🧭</div>
+
+        </div>
+        <div class="mesh-gradient"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="window.location.href='index.html#home'; window.scrollTo({top: 0, behavior: 'smooth'});" style="cursor: pointer;">
+                <img src="logo.svg" alt="UniClubs Logo" class="logo-icon">
+                <h2>UniClubs</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#clubs" class="nav-link">Clubs</a></li>
+                <li><a href="#events" class="nav-link">Events</a></li>
+                <li><a href="#announcements" class="nav-link">Announcements</a></li>
+                <li><a href="#teams" class="nav-link">Teams</a></li>
+                <li class="admin-only" hidden><a href="#admin" class="nav-link">Admin</a></li>
+            </ul>
+            <div class="profile-dropdown">
+                <input type="checkbox" id="profile-toggle" class="profile-checkbox" hidden>
+                <label for="profile-toggle" class="profile-btn">
+                    <div class="profile-avatar">
+                        <span>👤</span>
+                    </div>
+                </label>
+                <div class="dropdown-menu">
+                    <div class="dropdown-header">
+                        <div class="user-info">
+                            <div class="user-avatar">👤</div>
+                            <div class="user-details">
+                                <span class="user-name">Guest User</span>
+                                <span class="user-email">guest@uniclubs.edu</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <ul class="dropdown-items">
+                        <li><a href="#profile" class="dropdown-item">
+                                <span class="item-icon">👤</span>
+                                Profile
+                            </a></li>
+                        <li class="student-attendance-only"><a href="#attendance" class="dropdown-item">
+                                <span class="item-icon">✓</span>
+                                Attendance
+                            </a></li>
+                        <li><a href="#settings" class="dropdown-item">
+                                <span class="item-icon">⚙️</span>
+                                Settings
+                            </a></li>
+                        <li class="admin-only" hidden><a href="#admin" class="dropdown-item">
+                                <span class="item-icon">Admin</span>
+                                Admin Dashboard
+                            </a></li>
+                        <li class="dropdown-divider"></li>
+                        <li><a href="#login" class="dropdown-item login-item">
+                                <span class="item-icon">🔐</span>
+                                <span class="login-text">Login</span>
+                            </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title fade-in">Welcome to UniClubs</h1>
+                    <p class="hero-subtitle fade-in-delay">Connect, Engage, and Grow with University Clubs & Activities
+                    </p>
+                    <div class="hero-buttons fade-in-delay-2">
+                        <a href="#clubs" class="btn btn-primary ripple btn-3d">Explore Clubs</a>
+                        <a href="#events" class="btn btn-secondary ripple btn-3d">View Events</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive 3D Stats Cards -->
+            <div class="stats-section">
+                <div class="container">
+                    <div class="stats-grid">
+                        <div class="stat-card glass-card tilt-card interactive-3d">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-number" data-target="1250">0</div>
+                            <div class="stat-label">Active Members</div>
+                            <div class="stat-trend">+12% this month</div>
+                        </div>
+                        <div class="stat-card glass-card tilt-card interactive-3d">
+                            <div class="stat-icon">🏆</div>
+                            <div class="stat-number" data-target="45">0</div>
+                            <div class="stat-label">Active Clubs</div>
+                            <div class="stat-trend">+3 new clubs</div>
+                        </div>
+                        <div class="stat-card glass-card tilt-card interactive-3d">
+                            <div class="stat-icon">📅</div>
+                            <div class="stat-number" data-target="128">0</div>
+                            <div class="stat-label">Events This Year</div>
+                            <div class="stat-trend">+25% increase</div>
+                        </div>
+                        <div class="stat-card glass-card tilt-card interactive-3d">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-number" data-target="98">0</div>
+                            <div class="stat-label">Satisfaction Rate</div>
+                            <div class="stat-trend">4.9/5 rating</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3D Feature Showcase -->
+            <div class="features-showcase">
+                <div class="container">
+                    <h2 class="section-title">Why Choose UniClubs?</h2>
+                    <div class="features-3d">
+                        <div class="feature-card glass-card tilt-3d">
+                            <div class="feature-icon-3d">
+                                <div class="icon-wrapper">🌟</div>
+                            </div>
+                            <h3>Premium Experience</h3>
+                            <p>Join exclusive clubs and participate in high-quality events designed for your growth.</p>
+                        </div>
+                        <div class="feature-card glass-card tilt-3d">
+                            <div class="feature-icon-3d">
+                                <div class="icon-wrapper">🤝</div>
+                            </div>
+                            <h3>Community Driven</h3>
+                            <p>Connect with like-minded students and build lasting friendships through shared interests.
+                            </p>
+                        </div>
+                        <div class="feature-card glass-card tilt-3d">
+                            <div class="feature-icon-3d">
+                                <div class="icon-wrapper">📈</div>
+                            </div>
+                            <h3>Skill Development</h3>
+                            <p>Develop new skills, gain experience, and enhance your resume through club activities.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clubs Section -->
+        <section id="clubs" class="section">
+            <div class="container">
+                <h2 class="section-title">University Clubs</h2>
+                <!-- Student Club Request Section -->
+                <div class="club-request-card glass-card">
+                    <div class="admin-panel-header">
+                        <h3>Request New Club</h3>
+                        <span class="admin-count-badge">Student request</span>
+                    </div>
+                    <form id="clubRequestForm" class="club-request-form">
+                        <div class="club-request-grid">
+                            <div class="form-group">
+                                <label for="clubRequestName">Club Name</label>
+                                <input type="text" id="clubRequestName" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="clubRequestCategory">Category</label>
+                                <input type="text" id="clubRequestCategory" name="category" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="clubRequestIcon">Icon</label>
+                                <input type="text" id="clubRequestIcon" name="icon" maxlength="4" placeholder="Optional">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="clubRequestDescription">Description</label>
+                            <input type="text" id="clubRequestDescription" name="description" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="clubRequestReason">Reason / Purpose</label>
+                            <input type="text" id="clubRequestReason" name="reason" placeholder="Optional">
+                        </div>
+                        <button type="submit" class="btn btn-primary ripple">Submit Request</button>
+                        <p class="auth-message" id="clubRequestMessage" aria-live="polite"></p>
+                    </form>
+                </div>
+                <div class="clubs-grid">
+                    <div class="club-card glass-card tilt-card">
+                        <div class="club-icon">🤖</div>
+                        <h3>Robotics Club</h3>
+                        <p>Build and program robots, compete in competitions, and explore automation technology.</p>
+                        <div class="club-stats">
+                            <span class="stat">👥 245 members</span>
+                            <span class="stat">📅 3 events/month</span>
+                        </div>
+                        <button class="btn btn-join ripple" data-club-id="1" onclick="window.App?.openJoinModal(1)">Join Club</button>
+                    </div>
+                    <div class="club-card glass-card tilt-card">
+                        <div class="club-icon">🎭</div>
+                        <h3>Drama Society</h3>
+                        <p>Express creativity through theater, develop acting skills, and perform on stage.</p>
+                        <div class="club-stats">
+                            <span class="stat">👥 189 members</span>
+                            <span class="stat">📅 2 events/month</span>
+                        </div>
+                        <button class="btn btn-join ripple" data-club-id="2" onclick="window.App?.openJoinModal(2)">Join Club</button>
+                    </div>
+                    <div class="club-card glass-card tilt-card">
+                        <div class="club-icon">🎵</div>
+                        <h3>Music Club</h3>
+                        <p>Create melodies, learn instruments, and perform at university events.</p>
+                        <div class="club-stats">
+                            <span class="stat">👥 312 members</span>
+                            <span class="stat">📅 4 events/month</span>
+                        </div>
+                        <button class="btn btn-join ripple" data-club-id="3" onclick="window.App?.openJoinModal(3)">Join Club</button>
+                    </div>
+                    <div class="club-card glass-card tilt-card">
+                        <div class="club-icon">📚</div>
+                        <h3>Literature Society</h3>
+                        <p>Discuss books, write poetry, and organize literary events and competitions.</p>
+                        <div class="club-stats">
+                            <span class="stat">👥 156 members</span>
+                            <span class="stat">📅 2 events/month</span>
+                        </div>
+                        <button class="btn btn-join ripple" data-club-id="4" onclick="window.App?.openJoinModal(4)">Join Club</button>
+                    </div>
+                    <div class="club-card glass-card tilt-card">
+                        <div class="club-icon">⚽</div>
+                        <h3>Sports Club</h3>
+                        <p>Stay active, compete in tournaments, and build teamwork through sports.</p>
+                        <div class="club-stats">
+                            <span class="stat">👥 428 members</span>
+                            <span class="stat">📅 6 events/month</span>
+                        </div>
+                        <button class="btn btn-join ripple" data-club-id="5" onclick="window.App?.openJoinModal(5)">Join Club</button>
+                    </div>
+                    <div class="club-card glass-card tilt-card">
+                        <div class="club-icon">🎨</div>
+                        <h3>Art & Design</h3>
+                        <p>Express through visual arts, learn design principles, and showcase creativity.</p>
+                        <div class="club-stats">
+                            <span class="stat">👥 203 members</span>
+                            <span class="stat">📅 3 events/month</span>
+                        </div>
+                        <button class="btn btn-join ripple" data-club-id="6" onclick="window.App?.openJoinModal(6)">Join Club</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events" class="section">
+            <div class="container">
+                <h2 class="section-title">Upcoming Events</h2>
+                <div class="events-timeline">
+                    <div class="event-card glass-card tilt-card">
+                        <div class="event-date">
+                            <span class="day">15</span>
+                            <span class="month">JAN</span>
+                        </div>
+                        <div class="event-content">
+                            <h3>Tech Innovation Summit</h3>
+                            <p>Join us for a day of innovation, technology demos, and networking with industry leaders.
+                            </p>
+                            <div class="event-meta">
+                                <span class="time">⏰ 9:00 AM - 5:00 PM</span>
+                                <span class="location">📍 Main Auditorium</span>
+                            </div>
+                            <div class="rsvp-buttons-root" data-event-id="1">
+                                <button type="button" class="btn btn-rsvp ripple" data-event-id="1">RSVP</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="event-card glass-card tilt-card">
+                        <div class="event-date">
+                            <span class="day">22</span>
+                            <span class="month">JAN</span>
+                        </div>
+                        <div class="event-content">
+                            <h3>Cultural Night</h3>
+                            <p>Celebrate diversity through music, dance, and cultural performances from around the
+                                world.</p>
+                            <div class="event-meta">
+                                <span class="time">⏰ 6:00 PM - 10:00 PM</span>
+                                <span class="location">📍 Student Center</span>
+                            </div>
+                            <div class="rsvp-buttons-root" data-event-id="2">
+                                <button type="button" class="btn btn-rsvp ripple" data-event-id="2">RSVP</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="event-card glass-card tilt-card">
+                        <div class="event-date">
+                            <span class="day">28</span>
+                            <span class="month">JAN</span>
+                        </div>
+                        <div class="event-content">
+                            <h3>Career Fair 2024</h3>
+                            <p>Meet potential employers, explore career opportunities, and network with professionals.
+                            </p>
+                            <div class="event-meta">
+                                <span class="time">⏰ 10:00 AM - 4:00 PM</span>
+                                <span class="location">📍 Sports Complex</span>
+                            </div>
+                            <div class="rsvp-buttons-root" data-event-id="3">
+                                <button type="button" class="btn btn-rsvp ripple" data-event-id="3">RSVP</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Announcements Section -->
+        <section id="announcements" class="section">
+            <div class="container">
+                <h2 class="section-title">Announcements</h2>
+                <div class="announcements-grid" id="announcementsList">
+                    <div class="announcement-card glass-card tilt-card">
+                        <div class="announcement-image-placeholder">Poster</div>
+                        <div class="announcement-content">
+                            <span class="announcement-date">Latest notices</span>
+                            <h3>Campus announcements will appear here</h3>
+                            <p>Event posters and notices shared by admins will be shown in this section.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section">
+            <div class="container">
+                <h2 class="section-title">My Profile</h2>
+                <div class="profile-container">
+                    <div class="profile-card glass-card tilt-card">
+                        <div class="profile-header">
+                            <div class="profile-avatar-large">
+                                <span>👤</span>
+                            </div>
+                            <div class="profile-info">
+                                <h3 class="profile-name">Guest User</h3>
+                                <p class="profile-email">guest@uniclubs.edu</p>
+                                <span class="profile-status">Active Member</span>
+                            </div>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <span class="stat-value" id="clubs-count">3</span>
+                                <span class="stat-label">Clubs Joined</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">12</span>
+                                <span class="stat-label">Events Attended</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">85%</span>
+                                <span class="stat-label">Attendance Rate</span>
+                            </div>
+                        </div>
+                        <div class="profile-actions">
+                            <button class="btn btn-primary ripple">Edit Profile</button>
+                            <button class="btn btn-secondary ripple">View Activity</button>
+                        </div>
+                    </div>
+                    <div class="clubs-joined">
+                        <h3>My Clubs</h3>
+                        <div class="joined-clubs-list" id="joined-clubs-container">
+                            <!-- Joined clubs will be injected here by React -->
+                            <div class="joined-club-item glass-card">
+                                <span class="club-icon">🤖</span>
+                                <span class="club-name">Robotics Club</span>
+                                <span class="club-role">Member</span>
+                            </div>
+                            <div class="joined-club-item glass-card">
+                                <span class="club-icon">🎵</span>
+                                <span class="club-name">Music Club</span>
+                                <span class="club-role">Vice President</span>
+                            </div>
+                            <div class="joined-club-item glass-card">
+                                <span class="club-icon">🎨</span>
+                                <span class="club-name">Art & Design</span>
+                                <span class="club-role">Member</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Attendance Section -->
+        <section id="attendance" class="section">
+            <div class="container">
+                <h2 class="section-title">Attendance Management</h2>
+                <div class="attendance-container">
+                    <div class="attendance-card glass-card tilt-card">
+                        <div class="attendance-icon">✓</div>
+                        <h3>Quick Attendance</h3>
+                        <p>Mark your attendance for today's club activities and events. Make sure you're present and
+                            engaged!</p>
+                        <button class="btn btn-attendance ripple" onclick="window.App?.markAttendance()">Mark Attendance</button>
+                        <div class="attendance-status">
+                            <p>Last attendance: <span class="status-text">Not marked today</span></p>
+                        </div>
+                    </div>
+                    <div class="attendance-history">
+                        <h3>Recent Attendance</h3>
+                        <div class="history-list">
+                            <div class="history-item glass-card">
+                                <div class="history-date">Login</div>
+                                <div class="history-event">Your attendance records will appear here</div>
+                                <div class="history-status present">Ready</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings" class="section">
+            <div class="container">
+                <h2 class="section-title">Settings</h2>
+                <div class="settings-container">
+                    <div class="settings-card glass-card">
+                        <h3>Account Settings</h3>
+                        <div class="settings-group">
+                            <div class="setting-item">
+                                <span class="setting-label">Email Notifications</span>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="emailNotifs" checked>
+                                    <label for="emailNotifs"></label>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-label">Event Reminders</span>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="eventReminders" checked>
+                                    <label for="eventReminders"></label>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-label">Club Updates</span>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="clubUpdates">
+                                    <label for="clubUpdates"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="settings-card glass-card">
+                        <h3>Privacy Settings</h3>
+                        <div class="settings-group">
+                            <div class="setting-item">
+                                <span class="setting-label">Profile Visibility</span>
+                                <select class="setting-select">
+                                    <option>Public</option>
+                                    <option>Friends Only</option>
+                                    <option>Private</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <span class="setting-label">Show Attendance History</span>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="showAttendance">
+                                    <label for="showAttendance"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin UI Section: frontend-only dashboard, shown only for local admin role -->
+        <section id="admin" class="section admin-dashboard" hidden>
+            <div class="container">
+                <h2 class="section-title">Admin Dashboard</h2>
+
+                <!-- Admin UI Section: internal dashboard tabs -->
+                <div class="admin-tabs glass-card" role="tablist" aria-label="Admin dashboard sections">
+                    <button type="button" class="admin-tab active" data-admin-tab="overview" role="tab" aria-selected="true">Overview</button>
+                    <button type="button" class="admin-tab" data-admin-tab="clubs" role="tab" aria-selected="false">Club Approvals</button>
+                    <button type="button" class="admin-tab" data-admin-tab="events" role="tab" aria-selected="false">Manage Events</button>
+                    <button type="button" class="admin-tab" data-admin-tab="announcements" role="tab" aria-selected="false">Announcements</button>
+                    <button type="button" class="admin-tab" data-admin-tab="logs" role="tab" aria-selected="false">Admin Logs</button>
+                    <button type="button" class="admin-tab" data-admin-tab="coordinators" role="tab" aria-selected="false">Coordinator Records</button>
+                </div>
+                <p class="auth-message admin-message" id="adminStatusMessage" aria-live="polite"></p>
+
+                <div class="admin-content-grid">
+                    <!-- Admin UI Section: overview tab -->
+                    <div class="admin-tab-panel active" data-admin-panel="overview" role="tabpanel">
+                        <div class="admin-overview-grid">
+                            <div class="stat-card glass-card tilt-card interactive-3d">
+                                <div class="stat-icon">Clubs</div>
+                                <div class="stat-number" data-admin-stat="totalClubs">45</div>
+                                <div class="stat-label">Total Clubs</div>
+                                <div class="stat-trend">4 new this term</div>
+                            </div>
+                            <div class="stat-card glass-card tilt-card interactive-3d">
+                                <div class="stat-icon">Events</div>
+                                <div class="stat-number" data-admin-stat="totalEvents">128</div>
+                                <div class="stat-label">Total Events</div>
+                                <div class="stat-trend">9 this month</div>
+                            </div>
+                            <div class="stat-card glass-card tilt-card interactive-3d">
+                                <div class="stat-icon">Clubs</div>
+                                <div class="stat-number" data-admin-stat="pendingClubApprovals">3</div>
+                                <div class="stat-label">Pending Club Approvals</div>
+                                <div class="stat-trend pending">Needs review</div>
+                            </div>
+                            <div class="stat-card glass-card tilt-card interactive-3d">
+                                <div class="stat-icon">Events</div>
+                                <div class="stat-number" data-admin-stat="pendingEventApprovals">4</div>
+                                <div class="stat-label">Event Requests</div>
+                                <div class="stat-trend pending">Managed by admin</div>
+                            </div>
+                            <div class="stat-card glass-card tilt-card interactive-3d">
+                                <div class="stat-icon">Users</div>
+                                <div class="stat-number" data-admin-stat="totalUsers">1250</div>
+                                <div class="stat-label">Total Users</div>
+                                <div class="stat-trend">+32 new users</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Admin UI Section: club approvals tab -->
+                    <div class="admin-tab-panel" data-admin-panel="clubs" role="tabpanel" hidden>
+                        <div class="admin-panel glass-card">
+                        <div class="admin-panel-header">
+                            <h3>Club Approvals</h3>
+                            <span class="admin-count-badge" id="adminClubApprovalsCount">3 pending</span>
+                        </div>
+                        <div class="admin-table admin-club-table" id="adminClubApprovalsTable">
+                            <div class="admin-table-row admin-table-head">
+                                <span>Club Name</span>
+                                <span>Requested By</span>
+                                <span>Category</span>
+                                <span>Status</span>
+                                <span>Actions</span>
+                            </div>
+                            <div class="admin-table-row">
+                                <span>Photography Club</span>
+                                <span>Aarav Sharma</span>
+                                <span>Creative Arts</span>
+                                <span class="admin-status-badge pending">Pending</span>
+                                <span class="admin-actions">
+                                    <button type="button" class="btn admin-btn approve ripple">Approve</button>
+                                    <button type="button" class="btn admin-btn reject ripple">Reject</button>
+                                </span>
+                            </div>
+                            <div class="admin-table-row">
+                                <span>Entrepreneurship Cell</span>
+                                <span>Meera Singh</span>
+                                <span>Business</span>
+                                <span class="admin-status-badge pending">Pending</span>
+                                <span class="admin-actions">
+                                    <button type="button" class="btn admin-btn approve ripple">Approve</button>
+                                    <button type="button" class="btn admin-btn reject ripple">Reject</button>
+                                </span>
+                            </div>
+                            <div class="admin-table-row">
+                                <span>Debate Forum</span>
+                                <span>Kabir Arora</span>
+                                <span>Literary</span>
+                                <span class="admin-status-badge pending">Pending</span>
+                                <span class="admin-actions">
+                                    <button type="button" class="btn admin-btn approve ripple">Approve</button>
+                                    <button type="button" class="btn admin-btn reject ripple">Reject</button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+
+                    <!-- Admin UI Section: manage events tab -->
+                    <div class="admin-tab-panel" data-admin-panel="events" role="tabpanel" hidden>
+                        <div class="admin-panel glass-card">
+                        <div class="admin-panel-header">
+                            <h3>Manage Events</h3>
+                            <span class="admin-count-badge" id="adminEventsCount">Create event</span>
+                        </div>
+                        <form class="announcement-form" id="adminEventForm">
+                            <div class="announcement-form-grid">
+                                <label class="admin-field">
+                                    <span>Event Title</span>
+                                    <input type="text" name="title" id="adminEventTitle" class="admin-venue-input" required maxlength="120">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Club</span>
+                                    <select name="club" id="adminEventClub" class="admin-venue-input" required>
+                                        <option value="">Select club</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="announcement-form-grid">
+                                <label class="admin-field">
+                                    <span>Date</span>
+                                    <input type="datetime-local" name="date" id="adminEventDate" class="admin-venue-input" required>
+                                </label>
+                                <label class="admin-field">
+                                    <span>Venue</span>
+                                    <input type="text" name="venue" id="adminEventVenue" class="admin-venue-input" required maxlength="160">
+                                </label>
+                            </div>
+                            <label class="admin-field">
+                                <span>Description</span>
+                                <textarea name="description" id="adminEventDescription" class="admin-venue-input admin-textarea" rows="4" required maxlength="800"></textarea>
+                            </label>
+                            <button type="submit" class="btn btn-login ripple" id="adminEventSubmitButton">Create Event</button>
+                        </form>
+                        <div class="admin-log-list" id="adminRecentEventsList">
+                            <div class="admin-log-item">
+                                <span class="admin-log-time">No recent events</span>
+                                <span>Created events will appear on the student Events page.</span>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+
+                    <!-- Admin UI Section: announcements tab -->
+                    <div class="admin-tab-panel" data-admin-panel="announcements" role="tabpanel" hidden>
+                        <div class="admin-panel glass-card">
+                        <div class="admin-panel-header">
+                            <h3>Announcements</h3>
+                            <span class="admin-count-badge" id="adminAnnouncementsCount">0 notices</span>
+                        </div>
+                        <form class="announcement-form" id="adminAnnouncementForm" enctype="multipart/form-data">
+                            <div class="announcement-form-grid">
+                                <label class="admin-field">
+                                    <span>Title</span>
+                                    <input type="text" name="title" id="announcementTitle" class="admin-venue-input" required maxlength="120">
+                                </label>
+                                <label class="admin-field">
+                                    <span>Poster Image</span>
+                                    <input type="file" name="image" id="announcementImage" class="admin-file-input" accept="image/*" required>
+                                </label>
+                            </div>
+                            <label class="admin-field">
+                                <span>Description</span>
+                                <textarea name="description" id="announcementDescription" class="admin-venue-input admin-textarea" rows="4" required maxlength="800"></textarea>
+                            </label>
+                            <button type="submit" class="btn btn-login ripple" id="announcementSubmitButton">Create Announcement</button>
+                        </form>
+                        <div class="admin-announcement-list" id="adminAnnouncementsList">
+                            <div class="admin-log-item">
+                                <span class="admin-log-time">No notices</span>
+                                <span>Created announcements will appear here.</span>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+
+                    <!-- Admin UI Section: admin logs tab -->
+                    <div class="admin-tab-panel" data-admin-panel="logs" role="tabpanel" hidden>
+                        <div class="admin-panel glass-card">
+                        <div class="admin-panel-header">
+                            <h3>Admin Logs</h3>
+                            <span class="admin-count-badge">Recent</span>
+                        </div>
+                        <div class="admin-log-list" id="adminLogsList">
+                            <div class="admin-log-item">
+                                <span class="admin-log-time">Today, 10:20 AM</span>
+                                <span>Approved club request for "Photography Club".</span>
+                            </div>
+                            <div class="admin-log-item">
+                                <span class="admin-log-time">Today, 9:45 AM</span>
+                                <span>Rejected event request for "Late Night Jam".</span>
+                            </div>
+                            <div class="admin-log-item">
+                                <span class="admin-log-time">Yesterday, 4:10 PM</span>
+                                <span>Assigned venue "Auditorium A" to AI Project Expo.</span>
+                            </div>
+                            <div class="admin-log-item">
+                                <span class="admin-log-time">Yesterday, 2:30 PM</span>
+                                <span>Updated event approval details for Cultural Night.</span>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+
+                    <!-- Admin UI Section: coordinator records tab -->
+                    <div class="admin-tab-panel" data-admin-panel="coordinators" role="tabpanel" hidden>
+                        <div class="admin-panel glass-card">
+                        <div class="admin-panel-header">
+                            <h3>Coordinator Records</h3>
+                        </div>
+                        <div class="admin-table admin-coordinator-table">
+                            <div class="admin-table-row admin-table-head">
+                                <span>Coordinator Name</span>
+                                <span>Assigned Club</span>
+                                <span>Department</span>
+                                <span>Email / Contact</span>
+                            </div>
+                            <div class="admin-table-row">
+                                <span>Dr. Neha Kapoor</span>
+                                <span>Drama Society</span>
+                                <span>Humanities</span>
+                                <span>neha.kapoor@uniclubs.edu</span>
+                            </div>
+                            <div class="admin-table-row">
+                                <span>Prof. Amit Verma</span>
+                                <span>Robotics Club</span>
+                                <span>Engineering</span>
+                                <span>amit.verma@uniclubs.edu</span>
+                            </div>
+                            <div class="admin-table-row">
+                                <span>Ms. Priya Nair</span>
+                                <span>Music Club</span>
+                                <span>Performing Arts</span>
+                                <span>priya.nair@uniclubs.edu</span>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teams Section -->
+        <section id="teams" class="section" style="padding: 3rem 0;">
+            <div class="container">
+                <h2 class="section-title" style="margin-bottom: 1rem;">Student Teams</h2>
+                <p style="text-align: center; color: #6b7280; font-size: 1.1rem; margin-bottom: 3rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+                    Join collaborative teams to work on exciting projects with fellow students
+                </p>
+                
+                <!-- React Teams Root -->
+                <div id="teams-root"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay" id="login">
+        <div class="modal glass-card">
+            <div class="modal-header">
+                <h3 id="authTitle">Welcome Back</h3>
+                <a href="#" class="modal-close">&times;</a>
+            </div>
+
+            <div class="auth-tabs" aria-label="Authentication options">
+                <button type="button" class="auth-tab active" data-auth-mode="login">Login</button>
+                <button type="button" class="auth-tab" data-auth-mode="signup">Sign Up</button>
+            </div>
+
+            <p class="auth-message" id="authMessage" aria-live="polite"></p>
+
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" name="email" autocomplete="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="btn btn-login ripple">Sign In</button>
+                <p class="form-footer">Don't have an account? <a href="#" data-auth-switch="signup">Sign up here</a></p>
+            </form>
+
+            <form class="login-form auth-form-hidden" id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" name="name" autocomplete="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" name="email" autocomplete="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" name="password" autocomplete="new-password" minlength="6" required>
+                </div>
+                <button type="submit" class="btn btn-login ripple">Create Account</button>
+                <p class="form-footer">Already have an account? <a href="#" data-auth-switch="login">Login here</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Created by Ronit Khanna,Saihajpreet kaur, Ranjot kaur</p>
+        </div>
+    </footer>
+
+    <!-- React Dependencies -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script src="api.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+
+    <!-- React Root for Modals and Overlays -->
+    <div id="react-root"></div>
+
+    <!-- React App -->
+    <script type="text/babel" data-type="module" src="react-app.jsx"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
